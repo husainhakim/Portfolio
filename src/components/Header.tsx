@@ -13,8 +13,10 @@ import {
   FileText,
   Trophy,
   Command,
+  Briefcase,
 } from "lucide-react";
 import { useAchievements } from "@/context/AchievementContext";
+import { usePortfolioView } from "@/context/PortfolioViewContext";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import styles from "./Header.module.css";
 
@@ -29,6 +31,7 @@ interface DecryptChar {
 
 export function Header() {
   const { mode, toggleMode, navigate } = useFilesystem();
+  const { selectView } = usePortfolioView();
   const { theme, toggleTheme, mounted } = useTheme();
   const {
     unlockedCount,
@@ -259,6 +262,18 @@ export function Header() {
             <div className={styles.lightSwitchRocker}>
               {isDark ? <Moon size={12} /> : <Sun size={12} />}
             </div>
+          </button>
+
+          {/* Switch to Recruiter Editorial View */}
+          <button
+            type="button"
+            onClick={() => selectView("recruiter")}
+            className={styles.recruiterSwitchBtn}
+            title="Switch to Recruiter Editorial View"
+            aria-label="Switch to Recruiter View"
+          >
+            <Briefcase size={13} />
+            <span className={styles.recruiterSwitchText}>Recruiter View</span>
           </button>
 
           {/* Resume Quick Access */}

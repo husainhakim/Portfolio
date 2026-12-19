@@ -22,6 +22,18 @@ function findProjectBySlug(slug: string) {
   );
 }
 
+function findWriteupFromPath(pathArray: string[]) {
+  if (pathArray.length === 2) {
+    const slug = pathArray[1];
+    return WRITEUPS_DATA.find((w) => w.slug === slug || w.id === slug);
+  }
+  if (pathArray.length === 3) {
+    const [, category, slug] = pathArray;
+    return WRITEUPS_DATA.find((w) => w.category === category && w.slug === slug);
+  }
+  return undefined;
+}
+
 export function generateStaticParams() {
   const staticPaths: { path?: string[] }[] = [
     { path: [] },
@@ -53,6 +65,7 @@ export function generateStaticParams() {
   });
 
   WRITEUPS_DATA.forEach((w) => {
+    staticPaths.push({ path: ["writeups", w.slug] });
     staticPaths.push({ path: ["writeups", w.category, w.slug] });
   });
 
@@ -158,27 +171,21 @@ export async function generateMetadata({
 
   // 4. Writeups
   if (segment0 === "writeups") {
-    if (pathArray.length > 2) {
-      const category = pathArray[1];
-      const slug = pathArray[2];
-      const writeup = WRITEUPS_DATA.find(
-        (w) => w.category === category && w.slug === slug
-      );
-      if (writeup) {
-        const title = `${writeup.title} | Security Research Writeup`;
-        const description = writeup.summary;
-        return {
+    const writeup = findWriteupFromPath(pathArray);
+    if (writeup) {
+      const title = `${writeup.title} | Security Research Writeup`;
+      const description = writeup.summary;
+      return {
+        title,
+        description,
+        alternates: { canonical: canonicalUrl },
+        openGraph: {
           title,
           description,
-          alternates: { canonical: canonicalUrl },
-          openGraph: {
-            title,
-            description,
-            url: canonicalUrl,
-            type: "article",
-          },
-        };
-      }
+          url: canonicalUrl,
+          type: "article",
+        },
+      };
     }
 
     const title = "Security Research & Lab Writeups | Husain Hakim";
@@ -301,8 +308,7 @@ function isValidPath(pathArray: string[]): boolean {
   }
   if (seg0 === "writeups") {
     if (pathArray.length === 1) return true;
-    if (pathArray.length === 3) return WRITEUPS_DATA.some((w) => w.category === pathArray[1] && w.slug === pathArray[2]);
-    return false;
+    return findWriteupFromPath(pathArray) !== undefined;
   }
   if (seg0 === "blogs") {
     if (pathArray.length === 1) return true;
@@ -382,10 +388,8 @@ export default async function Page({ params }: PageProps) {
   // Check if active item is a writeup
   let writeupSchema = null;
   let activeWriteup = null;
-  if (pathArray[0] === "writeups" && pathArray[2]) {
-    activeWriteup = WRITEUPS_DATA.find(
-      (w) => w.category === pathArray[1] && w.slug === pathArray[2]
-    );
+  if (pathArray[0] === "writeups" && pathArray.length >= 2) {
+    activeWriteup = findWriteupFromPath(pathArray);
     if (activeWriteup) {
       writeupSchema = {
         "@context": "https://schema.org",

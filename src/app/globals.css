@@ -36,6 +36,9 @@
 
   --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-script: "Great Vibes", "Brush Script MT", cursive;
+  --font-editorial: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Sharp Corners for Precision Technical Feel */
   --radius-sm: 0px;
@@ -189,6 +192,32 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;
+}
+
+/* Editorial / Recruiter & Entry Selector View Scroll Overrides */
+html[data-portfolio-view="recruiter"],
+html[data-portfolio-view="recruiter"] body,
+html[data-portfolio-view="selector"],
+html[data-portfolio-view="selector"] body {
+  height: auto;
+  min-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #f7f6f2;
+  color: #111111;
+  scroll-behavior: smooth;
+}
+
+html[data-portfolio-view="recruiter"] body::before,
+html[data-portfolio-view="selector"] body::before {
+  display: none;
+}
+
+@media (any-pointer: fine) {
+  html[data-editorial-cursor="true"][data-portfolio-view="recruiter"],
+  html[data-editorial-cursor="true"][data-portfolio-view="recruiter"] * {
+    cursor: none !important;
+  }
 }
 
 /* Technical Grid Pattern Background */

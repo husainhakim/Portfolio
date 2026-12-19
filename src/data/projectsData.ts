@@ -18,6 +18,7 @@ export interface ProjectItem {
   lessonsLearned: string[];
   futureRoadmap: string[];
   writeupPath?: string;
+  previewImage?: string;
 }
 
 export const PROJECTS_DATA: ProjectItem[] = [
@@ -37,6 +38,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     technologies: ["React", "Vite", "Vanilla CSS", "Python", "FastAPI"],
     githubUrl: "https://github.com/husainhakim/FileTypeIdentifier",
     demoUrl: "https://file-sign-identifier.vercel.app/",
+    previewImage: "/projects/file-identifier.jpg",
     date: "Aug 2026",
     summary:
       "A cybersecurity tool designed to identify the true file type of a file by analyzing its 'magic numbers' (file signatures) rather than relying on its file extension. Includes a forensic hex viewer and spoofing detection.",
@@ -66,6 +68,146 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Create a browser extension variant to automatically scan downloads.",
     ],
     writeupPath: "/home/husain/writeups/file-identifier.md",
+  },
+  {
+    id: "repochecker",
+    slug: "repochecker",
+    name: "RepoChecker",
+    tagline: "A local-only, read-only CLI that checks for secrets, sensitive files, and hygiene issues before you push to GitHub.",
+    status: "Completed",
+    category: "Forensics & Analysis",
+    securityConcepts: [
+      "Secret Detection",
+      "Git Forensics",
+      "Repository Hygiene",
+      "Local-only Processing",
+    ],
+    technologies: ["Python 3.10+", "CLI", "Regex"],
+    githubUrl: "https://github.com/husainhakim/RepoChecker",
+    previewImage: "/projects/repochecker.png",
+    date: "Aug 2026",
+    summary:
+      "RepoChecker is a local-only, read-only CLI tool designed to catch accidentally committed secrets, sensitive files, broken .gitignore rules, and untracked work before pushing to GitHub.",
+    problemStatement:
+      "Developers frequently push repositories containing accidentally committed secrets, sensitive files, or broken .gitignore rules. These mistakes are easy to make and embarrassing or costly to fix after the fact. RepoChecker catches these realistic, high-impact mistakes locally before they reach a remote repository.",
+    architectureDetails: [
+      "Local-only: Never makes network requests. No telemetry, no cloud, no GitHub API.",
+      "Read-only: Never modifies files or git state. Only reads and reports.",
+      "Git tracking awareness: Distinguishes between files that exist, are ignored, and are tracked.",
+      "Deterministic matching: Uses conservative pattern matching and git's own index data without AI or cloud inference.",
+    ],
+    keyFeatures: [
+      "Detects hardcoded API keys, passwords, and private key material.",
+      "Flags sensitive files like .env or credentials.json that are tracked by Git.",
+      "Identifies files that exist but lack a .gitignore rule.",
+      "Recognises conventional test directories and patterns.",
+    ],
+    cliUsageExample: `# Check the current directory
+$ repochecker
+
+# Check a specific project
+$ repochecker ./my-project`,
+    lessonsLearned: [
+      "Gained experience parsing git index and working tree state.",
+      "Implemented conservative regex patterns for secret detection to minimize false positives.",
+      "Designed a secure, local-only CLI tool that never exposes raw secret values.",
+    ],
+    futureRoadmap: [
+      "Integrate RepoChecker as a Git hook (pre-push or pre-commit).",
+      "Actively prevent committing or pushing code with critical issues without explicit override.",
+    ],
+  },
+  {
+    id: "passguard",
+    slug: "passguard",
+    name: "Password Strength Checker",
+    tagline: "Privacy-first, locally-processing web application for password security analysis and entropy estimation",
+    status: "Completed",
+    category: "Offensive Security Tool",
+    securityConcepts: [
+      "k-Anonymity Breach Checking",
+      "Shannon Entropy Estimation",
+      "Pattern & Dictionary Detection",
+      "Cryptographically Secure Generation",
+      "Local Processing Architecture",
+    ],
+    technologies: ["React", "Vite", "Tailwind CSS v4", "Python", "FastAPI", "Web Crypto API"],
+    githubUrl: "https://github.com/husainhakim/PasswordStrengthChecker",
+    demoUrl: "https://password-audit.vercel.app/",
+    previewImage: "/projects/passguard.jpg",
+    date: "Aug 2026",
+    summary:
+      "PassGuard is a privacy-first, locally-processing web application designed to analyze password security, estimate entropy, simulate cyber attacks, and generate cryptographically secure passwords.",
+    problemStatement:
+      "Standard regex-based password meters fail to detect predictable patterns like keyboard walks or dictionary words. Furthermore, sending sensitive passwords to a backend server for analysis breaks the threat model entirely. PassGuard solves this by performing rigorous analysis 100% locally.",
+    architectureDetails: [
+      "Local Analysis Engine: All password strength, pattern detection, and entropy calculations happen entirely within the browser.",
+      "k-Anonymity Integration: Securely checks passwords against the Have I Been Pwned database by locally hashing with SHA-1 and only sending a 5-character prefix.",
+      "Pattern Detection Algorithms: Custom logic to flag dictionary words, keyboard walks (qwerty, asdf), sequential characters, and repeated substrings.",
+      "Educational Simulator: Built-in interactive attack simulation visualizing brute-force, dictionary, and pattern-based attacks.",
+    ],
+    keyFeatures: [
+      "100% Local Processing ensuring passwords never leave the browser.",
+      "Advanced Entropy Estimation calculating both Shannon entropy and effective bit strength.",
+      "k-Anonymity Breach Checking against known leaked databases.",
+      "Cryptographically Secure Generator using crypto.getRandomValues().",
+    ],
+    lessonsLearned: [
+      "Ensured zero state persistence across reloads requiring careful frontend state management.",
+      "Gained hands-on experience using the Web Crypto API for secure generation and hashing.",
+      "Optimized pattern detection algorithms to run efficiently against long strings on every keystroke using debouncing.",
+      "Implemented a professional security console aesthetic using Tailwind CSS v4 semantic coloring.",
+    ],
+    futureRoadmap: [
+      "Implement multithreaded Web Worker offloading for complex dictionary attack simulations.",
+      "Add support for custom localized wordlists for pattern detection.",
+      "Introduce advanced zxcvbn-style probabilistic guessing models.",
+    ],
+  },
+  {
+    id: "quickref",
+    slug: "quickref",
+    name: "QuickRef",
+    tagline: "Offline, terminal-first command reference tool built to eliminate context-switching",
+    status: "Completed",
+    category: "Backend Systems",
+    securityConcepts: [
+      "Offline Knowledge Base",
+      "Terminal UI Formatting",
+      "CLI Tooling",
+      "Python Packaging",
+    ],
+    technologies: ["Python", "JSON", "ANSI Escape Codes", "Setuptools"],
+    githubUrl: "https://github.com/husainhakim/QuickRef",
+    previewImage: "/projects/quickref.png",
+    date: "Jul 2026",
+    summary:
+      "QuickRef is an offline, terminal-first command reference tool built to eliminate context-switching while learning Linux, networking, Git, and cybersecurity. It delivers fast, clean, structured command lookups directly in the terminal.",
+    problemStatement:
+      "While learning Linux and networking fundamentals, I kept losing focus every time I had to leave the terminal to look up command syntax. man pages are too dense for a quick refresher, and existing tools like tldr aren't tailored to how I actually learn. So I built my own: a fully offline personal knowledge base I could query instantly without breaking flow.",
+    architectureDetails: [
+      "Data Layer: JSON-based data layer for entirely offline, zero latency lookups.",
+      "Core Logic: Built with standard library Python (no heavy dependencies) to keep it lightweight.",
+      "Formatting: Custom ANSI-based terminal formatter avoiding libraries like rich, hand-tuning whitespace and color hierarchy for scannability.",
+      "Packaging: Uses setuptools and entry_points to install as a global CLI command.",
+    ],
+    keyFeatures: [
+      "Instant Lookups: 'quickref chmod' returns concise, structured command info in seconds.",
+      "Built-in Search: 'quickref search \"permissions\"' finds commands by concept, not just name.",
+      "Offline-First: Zero network calls, zero latency, works entirely from a local JSON dataset.",
+      "Globally Installed CLI: Runs as quickref from anywhere on the system.",
+    ],
+    lessonsLearned: [
+      "Mastered custom terminal formatting using raw ANSI escape codes to create readable, scannable terminal outputs without external libraries.",
+      "Learned how Python resolves package data paths at install time versus relying on the current working directory.",
+      "Gained hands-on experience with proper Python packaging (setuptools, entry_points) to distribute global CLI tools.",
+    ],
+    futureRoadmap: [
+      "Add support for custom user-defined command aliases.",
+      "Implement a sync mechanism for sharing custom datasets across multiple machines.",
+      "Create an interactive TUI (Terminal User Interface) mode for browsing commands.",
+    ],
+    writeupPath: "/home/husain/writeups/quickref.md",
   },
   {
     id: "network-device-scanner",
@@ -121,143 +263,6 @@ $ python3 start.py --no-browser`,
       "Add custom webhook alerts for unrecognized device connections.",
     ],
     writeupPath: "/home/husain/writeups/network-device-scanner.md",
-  },
-  {
-    id: "passguard",
-    slug: "passguard",
-    name: "Password Strength Checker",
-    tagline: "Privacy-first, locally-processing web application for password security analysis and entropy estimation",
-    status: "Completed",
-    category: "Offensive Security Tool",
-    securityConcepts: [
-      "k-Anonymity Breach Checking",
-      "Shannon Entropy Estimation",
-      "Pattern & Dictionary Detection",
-      "Cryptographically Secure Generation",
-      "Local Processing Architecture",
-    ],
-    technologies: ["React", "Vite", "Tailwind CSS v4", "Python", "FastAPI", "Web Crypto API"],
-    githubUrl: "https://github.com/husainhakim/PasswordStrengthChecker",
-    demoUrl: "https://password-audit.vercel.app/",
-    date: "Aug 2026",
-    summary:
-      "PassGuard is a privacy-first, locally-processing web application designed to analyze password security, estimate entropy, simulate cyber attacks, and generate cryptographically secure passwords.",
-    problemStatement:
-      "Standard regex-based password meters fail to detect predictable patterns like keyboard walks or dictionary words. Furthermore, sending sensitive passwords to a backend server for analysis breaks the threat model entirely. PassGuard solves this by performing rigorous analysis 100% locally.",
-    architectureDetails: [
-      "Local Analysis Engine: All password strength, pattern detection, and entropy calculations happen entirely within the browser.",
-      "k-Anonymity Integration: Securely checks passwords against the Have I Been Pwned database by locally hashing with SHA-1 and only sending a 5-character prefix.",
-      "Pattern Detection Algorithms: Custom logic to flag dictionary words, keyboard walks (qwerty, asdf), sequential characters, and repeated substrings.",
-      "Educational Simulator: Built-in interactive attack simulation visualizing brute-force, dictionary, and pattern-based attacks.",
-    ],
-    keyFeatures: [
-      "100% Local Processing ensuring passwords never leave the browser.",
-      "Advanced Entropy Estimation calculating both Shannon entropy and effective bit strength.",
-      "k-Anonymity Breach Checking against known leaked databases.",
-      "Cryptographically Secure Generator using crypto.getRandomValues().",
-    ],
-    lessonsLearned: [
-      "Ensured zero state persistence across reloads requiring careful frontend state management.",
-      "Gained hands-on experience using the Web Crypto API for secure generation and hashing.",
-      "Optimized pattern detection algorithms to run efficiently against long strings on every keystroke using debouncing.",
-      "Implemented a professional security console aesthetic using Tailwind CSS v4 semantic coloring.",
-    ],
-    futureRoadmap: [
-      "Implement multithreaded Web Worker offloading for complex dictionary attack simulations.",
-      "Add support for custom localized wordlists for pattern detection.",
-      "Introduce advanced zxcvbn-style probabilistic guessing models.",
-    ],
-  },
-  {
-    id: "quickref",
-    slug: "quickref",
-    name: "QuickRef",
-    tagline: "Offline, terminal-first command reference tool built to eliminate context-switching",
-    status: "Completed",
-    category: "Backend Systems",
-    securityConcepts: [
-      "Offline Knowledge Base",
-      "Terminal UI Formatting",
-      "CLI Tooling",
-      "Python Packaging",
-    ],
-    technologies: ["Python", "JSON", "ANSI Escape Codes", "Setuptools"],
-    githubUrl: "https://github.com/husainhakim/QuickRef",
-    date: "Jul 2026",
-    summary:
-      "QuickRef is an offline, terminal-first command reference tool built to eliminate context-switching while learning Linux, networking, Git, and cybersecurity. It delivers fast, clean, structured command lookups directly in the terminal.",
-    problemStatement:
-      "While learning Linux and networking fundamentals, I kept losing focus every time I had to leave the terminal to look up command syntax. man pages are too dense for a quick refresher, and existing tools like tldr aren't tailored to how I actually learn. So I built my own: a fully offline personal knowledge base I could query instantly without breaking flow.",
-    architectureDetails: [
-      "Data Layer: JSON-based data layer for entirely offline, zero latency lookups.",
-      "Core Logic: Built with standard library Python (no heavy dependencies) to keep it lightweight.",
-      "Formatting: Custom ANSI-based terminal formatter avoiding libraries like rich, hand-tuning whitespace and color hierarchy for scannability.",
-      "Packaging: Uses setuptools and entry_points to install as a global CLI command.",
-    ],
-    keyFeatures: [
-      "Instant Lookups: 'quickref chmod' returns concise, structured command info in seconds.",
-      "Built-in Search: 'quickref search \"permissions\"' finds commands by concept, not just name.",
-      "Offline-First: Zero network calls, zero latency, works entirely from a local JSON dataset.",
-      "Globally Installed CLI: Runs as quickref from anywhere on the system.",
-    ],
-    lessonsLearned: [
-      "Mastered custom terminal formatting using raw ANSI escape codes to create readable, scannable terminal outputs without external libraries.",
-      "Learned how Python resolves package data paths at install time versus relying on the current working directory.",
-      "Gained hands-on experience with proper Python packaging (setuptools, entry_points) to distribute global CLI tools.",
-    ],
-    futureRoadmap: [
-      "Add support for custom user-defined command aliases.",
-      "Implement a sync mechanism for sharing custom datasets across multiple machines.",
-      "Create an interactive TUI (Terminal User Interface) mode for browsing commands.",
-    ],
-    writeupPath: "/home/husain/writeups/quickref.md",
-  },
-  {
-    id: "repochecker",
-    slug: "repochecker",
-    name: "RepoChecker",
-    tagline: "A local-only, read-only CLI that checks for secrets, sensitive files, and hygiene issues before you push to GitHub.",
-    status: "Completed",
-    category: "Forensics & Analysis",
-    securityConcepts: [
-      "Secret Detection",
-      "Git Forensics",
-      "Repository Hygiene",
-      "Local-only Processing",
-    ],
-    technologies: ["Python 3.10+", "CLI", "Regex"],
-    githubUrl: "https://github.com/husainhakim/RepoChecker",
-    date: "Aug 2026",
-    summary:
-      "RepoChecker is a local-only, read-only CLI tool designed to catch accidentally committed secrets, sensitive files, broken .gitignore rules, and untracked work before pushing to GitHub.",
-    problemStatement:
-      "Developers frequently push repositories containing accidentally committed secrets, sensitive files, or broken .gitignore rules. These mistakes are easy to make and embarrassing or costly to fix after the fact. RepoChecker catches these realistic, high-impact mistakes locally before they reach a remote repository.",
-    architectureDetails: [
-      "Local-only: Never makes network requests. No telemetry, no cloud, no GitHub API.",
-      "Read-only: Never modifies files or git state. Only reads and reports.",
-      "Git tracking awareness: Distinguishes between files that exist, are ignored, and are tracked.",
-      "Deterministic matching: Uses conservative pattern matching and git's own index data without AI or cloud inference.",
-    ],
-    keyFeatures: [
-      "Detects hardcoded API keys, passwords, and private key material.",
-      "Flags sensitive files like .env or credentials.json that are tracked by Git.",
-      "Identifies files that exist but lack a .gitignore rule.",
-      "Recognises conventional test directories and patterns.",
-    ],
-    cliUsageExample: `# Check the current directory
-$ repochecker
-
-# Check a specific project
-$ repochecker ./my-project`,
-    lessonsLearned: [
-      "Gained experience parsing git index and working tree state.",
-      "Implemented conservative regex patterns for secret detection to minimize false positives.",
-      "Designed a secure, local-only CLI tool that never exposes raw secret values.",
-    ],
-    futureRoadmap: [
-      "Integrate RepoChecker as a Git hook (pre-push or pre-commit).",
-      "Actively prevent committing or pushing code with critical issues without explicit override.",
-    ],
   },
   {
     id: "intrusion-detection-system",

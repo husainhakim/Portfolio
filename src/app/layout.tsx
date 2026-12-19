@@ -5,9 +5,8 @@ import { FilesystemProvider } from "@/context/FilesystemContext";
 import { TourProvider } from "@/context/TourContext";
 import { AutopilotProvider } from "@/context/AutopilotContext";
 import { AchievementProvider } from "@/context/AchievementContext";
-import { Header } from "@/components/Header";
-import { AchievementBanner } from "@/components/achievements/AchievementBanner";
-import { AchievementPanelModal } from "@/components/achievements/AchievementPanelModal";
+import { PortfolioViewProvider } from "@/context/PortfolioViewContext";
+import { AppShell } from "@/components/AppShell";
 import { PROFILE_DATA } from "@/data/profileData";
 import { SITE_URL, SITE_CONFIG } from "@/lib/siteConfig";
 
@@ -177,6 +176,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -220,20 +226,17 @@ export default function RootLayout({
       </head>
       <body>
         <ThemeProvider>
-          <AchievementProvider>
-            <FilesystemProvider>
-              <TourProvider>
-                <AutopilotProvider>
-                  <div className="app-shell">
-                    <Header />
-                    <div className="workspace-main">{children}</div>
-                  </div>
-                  <AchievementBanner />
-                  <AchievementPanelModal />
-                </AutopilotProvider>
-              </TourProvider>
-            </FilesystemProvider>
-          </AchievementProvider>
+          <PortfolioViewProvider>
+            <AchievementProvider>
+              <FilesystemProvider>
+                <TourProvider>
+                  <AutopilotProvider>
+                    <AppShell>{children}</AppShell>
+                  </AutopilotProvider>
+                </TourProvider>
+              </FilesystemProvider>
+            </AchievementProvider>
+          </PortfolioViewProvider>
         </ThemeProvider>
       </body>
     </html>
