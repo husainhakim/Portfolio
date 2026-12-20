@@ -1,6 +1,7 @@
 .recruiterRoot {
   min-height: 100dvh;
   width: 100%;
+  overflow-x: clip;
   background-color: #f7f6f2;
   color: #111111;
   font-family: var(--font-editorial), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -1483,6 +1484,19 @@
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 980px) {
+  .firstFoldStage {
+    min-height: auto;
+  }
+
+  .heroSection {
+    flex: initial;
+    padding: 32px 0 36px;
+  }
+
+  .aboutSection {
+    flex: initial;
+    padding: 36px 0 0;
+  }
 
   .heroGrid,
   .aboutGrid,
@@ -1490,6 +1504,21 @@
   .metricsTopGrid,
   .toolkitSplit {
     grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .heroLeft {
+    align-items: center;
+    text-align: center;
+  }
+
+  .heroCtaRow,
+  .socialRow {
+    justify-content: center;
+  }
+
+  .caseStudyBlock > .deliverablesGrid:first-child {
+    order: 2;
   }
 
   .workGrid {
@@ -1515,7 +1544,96 @@
   }
 
   .navInner {
-    padding: 10px 16px;
+    padding: 9px 14px;
+    gap: 8px;
+  }
+
+  .navBrand {
+    font-size: 16px;
+    gap: 7px;
+  }
+
+  .navActions {
+    gap: 6px;
+  }
+
+  .navResumeBtn,
+  .navSwitchBtn {
+    padding: 5px 10px;
+    font-size: 10.5px;
+    gap: 4px;
+  }
+
+  .heroSection {
+    padding: 24px 0 28px;
+  }
+
+  .heroTitle {
+    font-size: clamp(44px, 13vw, 60px);
+  }
+
+  .heroPortraitStage {
+    max-width: 260px;
+    padding: 12px 14px 18px;
+  }
+
+  .floatingFolder {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+
+  .primaryPillBtn,
+  .secondaryPillBtn {
+    padding: 10px 18px;
+    font-size: 13.5px;
+  }
+
+  .aboutGrid {
+    padding-bottom: 28px;
+  }
+
+  .aboutHighlights {
+    justify-content: center;
+  }
+
+  .logoBar {
+    padding: 14px 16px;
+  }
+
+  .logoBarInner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    text-align: center;
+  }
+
+  .logoBarItem {
+    font-size: 14px;
+  }
+
+  .caseStudiesSection,
+  .metricsSection,
+  .archiveSection,
+  .toolkitSection {
+    padding: 44px 0;
+  }
+
+  .sectionHeaderCenter {
+    margin-bottom: 28px;
+  }
+
+  .caseStudyDivider {
+    margin: 40px 0;
+  }
+
+  .termCategoriesGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .toolkitTerminalBody {
+    padding: 14px 12px;
+    font-size: 11.5px;
   }
 
   .workGrid,
@@ -1531,7 +1649,7 @@
     grid-template-columns: 1fr;
   }
 
-  .resultMetricItem+.resultMetricItem {
+  .resultMetricItem + .resultMetricItem {
     border-left: none;
     border-top: 1.5px solid #18181b;
     padding-left: 0;
@@ -1540,9 +1658,25 @@
 
   .deliverablesGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .hBarRow {
-    grid-template-columns: 105px 1fr 40px;
+    grid-template-columns: 96px 1fr 38px;
+    font-size: 11.5px;
+  }
+
+  .contactSection {
+    padding: 44px 0 32px;
+  }
+
+  .contactActions {
+    width: 100%;
+  }
+
+  .contactEmailBtn,
+  .contactFsBtn {
+    width: 100%;
+    justify-content: center;
   }
 }
